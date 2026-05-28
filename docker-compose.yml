@@ -1,0 +1,7 @@
+services:
+  shiluv-tetris:
+    image: ghcr.io/itayole/shiluv-tetris:latest
+    container_name: shiluv-tetris
+    restart: unless-stopped
+    ports:
+      - "8088:80"   # browse to http://<qnap-ip>:8088

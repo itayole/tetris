@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>שילוב טטריס</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">שילוב&nbsp;טטריס</span>
+      </div>
+      <span class="tagline">עצירה אוטומטית אחרי 30 שניות</span>
+    </header>
+
+    <main class="stage">
+      <section class="board-wrap">
+        <canvas id="board" width="300" height="600"></canvas>
+
+        <!-- overlays -->
+        <div class="overlay" id="overlayStart">
+          <div class="overlay-card">
+            <h1>שילוב טטריס</h1>
+            <p>הקוביות של הלוגו, בדיוק כמו שאתם אוהבים.</p>
+            <button class="btn primary" id="btnStart">התחל לשחק</button>
+            <p class="hint">חיצים להזזה · ↑ לסיבוב · רווח לנפילה מהירה</p>
+          </div>
+        </div>
+
+        <div class="overlay hidden" id="overlayStop">
+          <div class="overlay-card">
+            <h1 id="stopTitle">תפסיק לשחק, חזור לעבודה 🛑</h1>
+            <p id="stopJoke" class="joke"></p>
+            <button class="btn primary" id="btnRestart">עוד פעם אחת (בשקט)</button>
+          </div>
+        </div>
+
+        <div class="overlay hidden" id="overlayGameOver">
+          <div class="overlay-card">
+            <h1>נגמר המשחק</h1>
+            <p>ניקוד: <strong id="finalScore">0</strong></p>
+            <button class="btn primary" id="btnRestart2">שחק שוב</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="panel-title">הבא בתור</div>
+          <canvas id="next" width="120" height="120"></canvas>
+        </div>
+        <div class="panel stats">
+          <div class="stat"><span class="stat-label">ניקוד</span><span class="stat-value" id="score">0</span></div>
+          <div class="stat"><span class="stat-label">שורות</span><span class="stat-value" id="lines">0</span></div>
+          <div class="stat"><span class="stat-label">שלב</span><span class="stat-value" id="level">1</span></div>
+          <div class="stat timer"><span class="stat-label">זמן</span><span class="stat-value" id="timer">0:30</span></div>
+        </div>
+        <button class="btn" id="btnPause">השהיה</button>
+      </aside>
+    </main>
+
+    <!-- touch controls -->
+    <div class="touch" id="touch">
+      <button class="tbtn" data-act="left" aria-label="שמאלה">◀</button>
+      <button class="tbtn" data-act="rotate" aria-label="סיבוב">⟳</button>
+      <button class="tbtn" data-act="right" aria-label="ימינה">▶</button>
+      <button class="tbtn" data-act="down" aria-label="למטה">▼</button>
+      <button class="tbtn wide" data-act="drop" aria-label="נפילה">נפילה</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
